@@ -7,9 +7,8 @@
 </a>
 
 <p>
-  <a href="https://www.linkedin.com/in/SEU-LINKEDIN"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
-  <a href="mailto:SEU-EMAIL@exemplo.com"><img src="https://img.shields.io/badge/E--mail-E8577A?style=for-the-badge&logo=gmail&logoColor=white" alt="E-mail"/></a>
-  <img src="https://count.getloli.com/@RenataMachado?theme=moebooru&padding=5&darkmode=1" alt="Visitas" height="40"/>
+  <a href="https://www.linkedin.com/in/SEU-LINKEDIN"><img src="https://img.shields.io/badge/LinkedIn-E84A4A?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
+  <a href="mailto:SEU-EMAIL@exemplo.com"><img src="https://img.shields.io/badge/E--mail-A9D98F?style=for-the-badge&logo=gmail&logoColor=2a3b22" alt="E-mail"/></a>
 </p>
 
 </div>
