@@ -4,8 +4,12 @@ Gera os gatinhos em pixel art (PNG e GIF) usados no README.
 Rode uma vez (precisa do Pillow):  pip install pillow
     python scripts/gerar_gatinhos.py
 
-Cada sprite e desenhado so com o preenchimento; o contorno e criado
-automaticamente em volta de todo pixel preenchido.
+Estilo: contorno escuro grosso, cores chapadas e cabeca grande.
+
+Letras do desenho:
+  K contorno   E olho   W pelo   T sombra do pelo   P rosa
+  R roupa de morango   D sombra da roupa   Y sementinha   G g folha
+  . transparente
 """
 from pathlib import Path
 from PIL import Image
@@ -13,77 +17,118 @@ from PIL import Image
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
 ESCALA = 4  # cada pixel da arte vira um quadrado 4x4
 
-# ---------------------------------------------------------------- sprites
-# B = pelo, S = listra/mancha, W = branco, P = rosa, E = olho, K = linha interna
-ANDANDO_A = """
-..............B...B.
-..............BP.PB.
-B............BBBBBBB
-B............BBEBEBB
-B............BBWPWBB
-.B............BWWWB.
-..BBSBBSBBSBBBBBBB..
-..BBSBBSBBSBBBBBB...
-..BBBBBBBBBBBBBBB...
-..WWBBBBBBBBBWWBB...
-..B..B.....B..B.....
-..W..W.....W..W.....
+# ---------------------------------------------------------------- gato andando (virado para a esquerda)
+CORPO = """
+..........................KKK.
+.........................KWWWK
+..K......K..............KWWWK.
+.KPK....KPK............KWWTK..
+.KPPKKKKPPK...........KWWTK...
+.KWWWWWWWWK..........KWWTK....
+KWWWWWWWWWWK....KKKKKKWWK.....
+KWWWEWWWEWWWKKKKWWWWWWWWK.....
+KWWWEWWWEWWWWWWWWWWWWWWWK.....
+KWPWWWWWWWPWWWWWWWWWWWWWWK....
+.KWWWWKWWWWWWWWWWWWWWWWWWK....
+..KKWWWWWWWTWWWWWWWWWWWWWWK...
 """
 
-ANDANDO_B = """
-..............B...B.
-..............BP.PB.
-.B...........BBBBBBB
-B............BBEBEBB
-B............BBWPWBB
-.B............BWWWB.
-..BBSBBSBBSBBBBBBB..
-..BBSBBSBBSBBBBBB...
-..BBBBBBBBBBBBBBB...
-..WWBBBBBBBBBWWBB...
-...BB.......BB......
-...WW.......WW......
+PERNAS_1 = """
+...KTTTTTTTKWWWWWWWWWWWWWWK...
+..KWWTTKKKKKTTWWWWWWWWTTTTWK..
+.KWWTKK...KWTTKKKKKKKKTTKWWK..
+KWWTK....KWWTK.......KTTKKWWK.
+KWTK....KWWTK.........KTK.KWWK
+KKK.....KWTK...........KK..KKK
+........KKK...................
 """
 
+PERNAS_2 = """
+...KTTTTTTTKWWWWWWWWWWWWWWK...
+...KWWTKKKKKTTWWWWWWWWTTTWK...
+....KWWK..KWTTKKKKKKKTTWWK....
+....KWTK..KWTK......KTTWK.....
+....KWTK..KWTK.....KWTWK......
+....KKKK..KKKK.....KKKK.......
+"""
+
+PERNAS_3 = """
+...KTTTTTTTKWWWWWWWWWWWWWWK...
+..KWWTTKKKKKTTWWWWWWWWTTTWK...
+..KWWTK...KWTTKKKKKKKTTTWWK...
+.KWWTK....KWTK......KTTKKWWK..
+.KWTK.....KWTK.......KTK.KWWK.
+.KKK......KKKK........KK..KKK.
+"""
+
+# ---------------------------------------------------------------- gato sentado (de frente)
 SENTADO = """
-B.......B....
-BB.....BB....
-BPBBBBBPB....
-BBBBBBBBB....
-BBEBBBEBB....
-BBBWPWBBB....
-.BBWWWBB.....
-..BBBBB......
-.BBWWWBB.....
-.BSWWWSBB....
-BBSWWWSBB..B.
-BBBWWWBBB..B.
-BBBWWWBBBBBB.
-.WWBBBWW.....
+.KK.............KK....
+KPPK...........KPPK...
+KPWWKKKKKKKKKKKWWPK...
+KWWWWWWWWWWWWWWWWWK...
+KWWWWWWWWWWWWWWWWWK...
+KWWWEEWWWWWWWEEWWWK...
+KWWWEEWWWWWWWEEWWWK...
+KWWWWWWWWPWWWWWWWWK...
+KWPPWWWWWKWWWWWPPWK...
+.KWWWWWWKWKWWWWWWK....
+..KKWWWWWWWWWWWKK.....
+...KKKWWWWWWWKKK...KK.
+...KWWWWWWWWWWWK..KWWK
+..KWWWWWWWWWWWWWK.KWWK
+..KWWWWWWWWWWWWWK.KWWK
+.KWWWWWWWWWWWWWWWKKWK.
+.KWWWWWWWWWWWWWWWKWWK.
+.KWWTWWWWWWWWWTWWWWK..
+.KWWTWWWWWWWWWTWWWK...
+.KWWWKWWWWWWWKWWWK....
+.KTTTKWWWKWWWKTTTK....
+.KKKKKKKKKKKKKKKKK....
 """
 
-SENTADO_PISCA = SENTADO.replace("BBEBBBEBB", "BKKBBBKKB")
+# ---------------------------------------------------------------- gato com roupa de morango
+MORANGO = """
+........KKK.............
+......KKGGGKK...........
+.KK..KGgGKGgGK..KK......
+KPWK.KKKKKKKKK.KWPK.....
+KPWKKRRRRRRRRRKKWPK.....
+KWRRRRYRRRRRYRRRRWK.....
+KRRRRKKKKKKKKKRRRRK.....
+KRRRKWWWWWWWWWKRRRK.....
+KRYKWWWWWWWWWWWKRYK.....
+KRRKWWEEWWWEEWWKRRK.....
+KRRKWWEEWWWEEWWKRRK.....
+KRRKWPPWWPWWPPWKRRK.....
+KRRKWWWWWKWWWWWKRRK.....
+.KRRKWWWKWKWWWKRRK......
+..KRRKKWWWWWKKRRK...KK..
+..KKRRKKKKKKKRRKK..KWWK.
+.KRRYRRRRYRRRRYRRK.KWWK.
+.KRRRRRRRRRRRRRDRK.KWWK.
+KRRRYRRRRYRRRRRDDKKWWK..
+KRYRRRRRYRRRRYRDDKWWK...
+KRRRRRRRRRRRRRRDDKWK....
+KWWWKRRRRRRRRKWWWKK.....
+KWWWKKKKKKKKKKWWWK......
+KKKKK........KKKKK......
+"""
 
+# ---------------------------------------------------------------- gato dormindo
 DORMINDO = """
-.............B...B
-.............BP.PB
-....SBBSBBSBBBBBBB
-..BBBBBBBBBBBBKBKB
-.BBBBBBBBBBBBBWPWB
-BBBBBBBBBBBBBBBWBB
-BBBBBBBBBBBBBBBBB.
-SSSBBBBBBBBWWWWW..
-"""
-
-NOTEBOOK = """
-.LLLLLLLLLL.
-.LTTTTTTTTL.
-.LTCTTTTTTL.
-.LTTTCCTTTL.
-.LTCTTTTTTL.
-.LTTTTTTTTL.
-.LLLLLLLLLL.
-LLLLLLLLLLLL
+.KK....KK.................
+KPWK..KPWK................
+KWWWKKWWWKKKKKKKKKKK......
+KWWWWWWWWWWWWWWWWWWWKK....
+KWEEWWWEEWWWWWWWWWWWWWK...
+KWWWWWWWWWWWWWWWWWWWWWWK..
+KWPWWKWWPWWWWWWWWWWWWWWK..
+.KWWWWWWWWWWWWWWWWWWWWWK..
+KWWWKKKKWWWWWWWWWWWWWWWWK.
+KTTWKWWTKWWWWWWWWWWWWTTWK.
+KKKKKKKKKTTTTTTTTTTTTTTK..
+........KKKKKKKKKKKKKKK...
 """
 
 NOVELO = """
@@ -97,23 +142,61 @@ YYyYYyYY
 """
 
 # ---------------------------------------------------------------- cores
+COMUM = dict(K="#2a1d1d", P="#f6a5a0", R="#e84a4a", D="#c73b3b", Y="#ffc04d", G="#4f9a5a", g="#2f6e40")
 PALETAS = {
-    "laranja": dict(B="#f4a259", S="#d9772b", W="#fff4e6", P="#f7a8b8", E="#2b2024", K="#8a4a1f", O="#3b2a2a"),
-    "cinza":   dict(B="#a7adb5", S="#6f767f", W="#f5f5f7", P="#f7a8b8", E="#1f2328", K="#4b525b", O="#2a2d33"),
-    "branco":  dict(B="#fdf8ef", S="#f4a259", W="#ffffff", P="#f7a8b8", E="#2b2024", K="#9a8a80", O="#4a3b3b"),
-    "preto":   dict(B="#3a3a4a", S="#2a2a36", W="#ececf2", P="#f7a8b8", E="#f6d55c", K="#8a8aa6", O="#9a9ab8"),
-    "creme":   dict(B="#f1dcb8", S="#8a6a55", W="#fffaf0", P="#f7a8b8", E="#3d6fd1", K="#8a6a55", O="#4a3a30"),
+    "branco":  dict(COMUM, W="#fdf6ea", T="#e3d7c6", E="#2a1d1d"),
+    "laranja": dict(COMUM, W="#f7b267", T="#e08e3c", E="#2a1d1d"),
+    "cinza":   dict(COMUM, W="#c3c8cf", T="#9aa1ab", E="#2a1d1d"),
+    "creme":   dict(COMUM, W="#f3dfbf", T="#dcc29a", E="#2a1d1d"),
+    "preto":   dict(COMUM, W="#45455a", T="#33334a", E="#ffd75e"),
 }
 EXTRAS = dict(L="#c9ccd6", T="#1f2a44", C="#8be9fd", Y="#c77dff", y="#9d4edd")
 
 
+# ---------------------------------------------------------------- transformacoes
+def grade(texto):
+    linhas = texto.strip("\n").split("\n")
+    w = max(len(l) for l in linhas)
+    return [list(l.ljust(w, ".")) for l in linhas]
+
+
+def texto(g):
+    return "\n".join("".join(l) for l in g)
+
+
+def piscando(arte):
+    """Fecha os olhos: a linha de cima do olho vira pelo e a de baixo vira tracinho."""
+    g = grade(arte)
+    for y in range(len(g)):
+        for x in range(len(g[0])):
+            if g[y][x] == "E":
+                abaixo = y + 1 < len(g) and g[y + 1][x] == "E"
+                g[y][x] = "W" if abaixo else "K"
+    return texto(g)
+
+
+POSES = {
+    "andando-1": CORPO + PERNAS_1,
+    "andando-2": CORPO + PERNAS_2,
+    "andando-3": CORPO + PERNAS_3,
+    "sentado": SENTADO,
+    "piscando": piscando(SENTADO),
+    "morango": MORANGO,
+    "morango-piscando": piscando(MORANGO),
+    "dormindo": piscando(DORMINDO),
+}
+# o gato andando foi desenhado virado para a esquerda; salvamos virado para a direita
+VIRAR = {"andando-1", "andando-2", "andando-3"}
+
+
+# ---------------------------------------------------------------- imagens
 def hex2rgba(h):
     h = h.lstrip("#")
     return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) + (255,)
 
 
-def desenhar(arte, cores, contorno=True, espelhar=False):
-    linhas = [l for l in arte.strip("\n").split("\n")]
+def desenhar(arte, cores, contorno=False, espelhar=False, cor_contorno=None):
+    linhas = arte.strip("\n").split("\n")
     largura = max(len(l) for l in linhas)
     linhas = [l.ljust(largura, ".") for l in linhas]
     if espelhar:
@@ -130,22 +213,17 @@ def desenhar(arte, cores, contorno=True, espelhar=False):
         cheio = {(x, y) for x in range(w) for y in range(h) if px[x, y][3]}
         for x in range(w):
             for y in range(h):
-                if (x, y) in cheio:
-                    continue
-                if any((x + dx, y + dy) in cheio for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
-                    px[x, y] = hex2rgba(cores["O"])
+                if (x, y) not in cheio and any(
+                        (x + dx, y + dy) in cheio for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                    px[x, y] = hex2rgba(cor_contorno or cores.get("O", "#2a1d1d"))
     return img.resize((img.width * ESCALA, img.height * ESCALA), Image.NEAREST)
 
 
 def salvar_gif(quadros, caminho, duracao):
-    # GIF precisa de paleta; a cor 0 fica transparente
     convertidos = []
     for q in quadros:
-        fundo = Image.new("RGBA", q.size, (0, 0, 0, 0))
-        fundo.alpha_composite(q)
-        p = fundo.convert("RGB").convert("P", palette=Image.ADAPTIVE, colors=31)
-        # remapeia: pixels transparentes recebem o indice 31
-        mascara = fundo.getchannel("A").point(lambda a: 255 if a < 128 else 0)
+        p = q.convert("RGB").convert("P", palette=Image.ADAPTIVE, colors=31)
+        mascara = q.getchannel("A").point(lambda a: 255 if a < 128 else 0)
         p.paste(31, mask=mascara)
         convertidos.append(p)
     convertidos[0].save(caminho, save_all=True, append_images=convertidos[1:],
@@ -154,22 +232,18 @@ def salvar_gif(quadros, caminho, duracao):
 
 def main():
     ASSETS.mkdir(exist_ok=True)
+    for velho in ASSETS.glob("gato-*"):
+        velho.unlink()
     for nome, cores in PALETAS.items():
-        desenhar(ANDANDO_A, cores).save(ASSETS / f"gato-{nome}-andando-1.png")
-        desenhar(ANDANDO_B, cores).save(ASSETS / f"gato-{nome}-andando-2.png")
-        desenhar(SENTADO, cores).save(ASSETS / f"gato-{nome}-sentado.png")
-        desenhar(SENTADO_PISCA, cores).save(ASSETS / f"gato-{nome}-piscando.png")
-        desenhar(DORMINDO, cores).save(ASSETS / f"gato-{nome}-dormindo.png")
+        for pose, arte in POSES.items():
+            desenhar(arte, cores, espelhar=pose in VIRAR).save(ASSETS / f"gato-{nome}-{pose}.png")
 
-    desenhar(NOTEBOOK, {**EXTRAS, "O": "#2a2d33"}).save(ASSETS / "notebook.png")
-    desenhar(NOVELO, {**EXTRAS, "O": "#3c1a5b"}).save(ASSETS / "novelo.png")
-
-    # GIFs animados para a secao "Sobre mim"
-    cores = PALETAS["cinza"]
-    salvar_gif([desenhar(ANDANDO_A, cores), desenhar(ANDANDO_B, cores)],
-               ASSETS / "gato-andando.gif", 220)
-    sentado, pisca = desenhar(SENTADO, cores), desenhar(SENTADO_PISCA, cores)
-    salvar_gif([sentado, sentado, sentado, sentado, pisca], ASSETS / "gato-piscando.gif", 400)
+    # GIFs animados para o README
+    c = PALETAS["branco"]
+    ciclo = ["andando-1", "andando-3", "andando-2", "andando-3"]
+    salvar_gif([desenhar(POSES[p], c, espelhar=True) for p in ciclo], ASSETS / "gato-andando.gif", 150)
+    salvar_gif([desenhar(POSES["morango"], c), desenhar(POSES["morango-piscando"], c)],
+               ASSETS / "gato-piscando.gif", [2400, 180])
     print("Gatinhos gerados em", ASSETS)
 
 

@@ -3,12 +3,12 @@
 <img src="assets/banner.png" alt="Gatinhos programando" width="100%"/>
 
 <a href="https://github.com/RenataMachado">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&pause=1200&color=C77DFF&center=true&vCenter=true&width=520&lines=Oi%2C+eu+sou+a+Renata!+%F0%9F%90%B1;Estudante+de+Intelig%C3%AAncia+Artificial;Python+%2B+dados+%2B+gatinhos" alt="Oi, eu sou a Renata!"/>
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&pause=1200&color=E8577A&center=true&vCenter=true&width=520&lines=Oi%2C+eu+sou+a+Renata!+%F0%9F%90%B1;Estudante+de+Intelig%C3%AAncia+Artificial;Python+%2B+dados+%2B+gatinhos" alt="Oi, eu sou a Renata!"/>
 </a>
 
 <p>
   <a href="https://www.linkedin.com/in/SEU-LINKEDIN"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
-  <a href="mailto:SEU-EMAIL@exemplo.com"><img src="https://img.shields.io/badge/E--mail-C77DFF?style=for-the-badge&logo=gmail&logoColor=white" alt="E-mail"/></a>
+  <a href="mailto:SEU-EMAIL@exemplo.com"><img src="https://img.shields.io/badge/E--mail-E8577A?style=for-the-badge&logo=gmail&logoColor=white" alt="E-mail"/></a>
   <img src="https://count.getloli.com/@RenataMachado?theme=moebooru&padding=5&darkmode=1" alt="Visitas" height="40"/>
 </p>
 
@@ -34,10 +34,9 @@
 ## 📊 Estatísticas
 
 <div align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=RenataMachado&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0d1117&title_color=c77dff&icon_color=c77dff&locale=pt-br" alt="Estatísticas" height="165"/>
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=RenataMachado&layout=compact&theme=tokyonight&hide_border=true&bg_color=0d1117&title_color=c77dff&locale=pt-br" alt="Linguagens mais usadas" height="165"/>
-  <br/>
-  <img src="https://streak-stats.demolab.com?user=RenataMachado&theme=tokyonight&hide_border=true&background=0D1117&ring=C77DFF&fire=FFD6A5&currStreakLabel=C77DFF&locale=pt_br" alt="Sequência de contribuições"/>
+  <img src="assets/estatisticas.svg" alt="Estatísticas" width="100%"/>
+  <br/><br/>
+  <img src="https://streak-stats.demolab.com?user=RenataMachado&background=FFF6EC&border=ECDCC8&stroke=ECDCC8&ring=E8577A&fire=E84A4A&currStreakNum=3B2A2A&sideNums=3B2A2A&currStreakLabel=E8577A&sideLabels=8A7565&dates=8A7565&locale=pt_br" alt="Sequência de contribuições"/>
 </div>
 
 ---
@@ -73,6 +72,6 @@
 ---
 
 <div align="center">
-  <img src="assets/gato-piscando.gif" alt="Gatinho piscando" width="60"/>
+  <img src="assets/gato-piscando.gif" alt="Gatinho de morango piscando" width="72"/>
   <p><sub>Obrigada pela visita! Feito com ☕ e muitos gatinhos.</sub></p>
 </div>

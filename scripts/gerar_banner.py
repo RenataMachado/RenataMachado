@@ -80,22 +80,23 @@ def main():
     for i, cor in enumerate(["#4a7ab8", "#e07a5f", "#caffbf"]):
         d.rectangle([42 + i % 2, 51 - i * 4, 56 + i % 2, 54 - i * 4], fill=cor, outline="#5a3a28")
 
-    novelo = gg.desenhar(gg.NOVELO, {**gg.EXTRAS, "O": "#3c1a5b"})
+    novelo = gg.desenhar(gg.NOVELO, gg.EXTRAS, contorno=True, cor_contorno="#3c1a5b")
     colar(img, novelo, 49, 44)
-    rosa = gg.desenhar(gg.NOVELO, {"Y": "#ff8fab", "y": "#e05780", "O": "#6b2238"})
-    azul = gg.desenhar(gg.NOVELO, {"Y": "#7ec4ff", "y": "#3d8bd9", "O": "#1d3d63"})
+    rosa = gg.desenhar(gg.NOVELO, {"Y": "#ff8fab", "y": "#e05780"}, contorno=True, cor_contorno="#6b2238")
+    azul = gg.desenhar(gg.NOVELO, {"Y": "#7ec4ff", "y": "#3d8bd9"}, contorno=True, cor_contorno="#1d3d63")
     colar(img, rosa, 135, 62)
     colar(img, azul, 194, 62)
     d.line([135, 59, 128, 61, 118, 60], fill="#e05780")
 
     # gatinhos programando
-    laptop = gg.desenhar(LAPTOP_COSTAS, {"L": "#c9ccd6", "P": "#f7a8b8", "D": "#8b8fa0", "O": "#3a3d48"})
+    laptop = gg.desenhar(LAPTOP_COSTAS, {"L": "#c9ccd6", "P": "#f7a8b8", "D": "#8b8fa0"}, contorno=True, cor_contorno="#2a1d1d")
     p = gg.PALETAS
-    colar(img, gg.desenhar(gg.SENTADO, p["laranja"]), 76, 57)
+    poses = gg.POSES
+    colar(img, gg.desenhar(poses["morango"], p["branco"]), 77, 58)
     colar(img, laptop, 74, 61)
-    colar(img, gg.desenhar(gg.SENTADO, p["cinza"]), 106, 56)
-    colar(img, laptop, 104, 60)
-    colar(img, gg.desenhar(gg.DORMINDO, p["creme"]), 160, 51)
+    colar(img, gg.desenhar(poses["sentado"], p["laranja"]), 107, 57)
+    colar(img, laptop, 104, 61)
+    colar(img, gg.desenhar(poses["dormindo"], p["cinza"]), 160, 51)
 
     final = img.resize((W * ESCALA_FINAL, H * ESCALA_FINAL), Image.NEAREST)
     final.save(gg.ASSETS / "banner.png")
