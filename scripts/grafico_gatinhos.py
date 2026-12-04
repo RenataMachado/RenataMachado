@@ -204,7 +204,7 @@ def moldura(largura, altura, conteudo, titulo):
 
 # ------------------------------------------------------------------ gatinhos
 def gato_andando(cor, dur, atraso):
-    quadros = [f"gato-{cor}-andando-{i}.png" for i in (1, 3, 2, 3)]
+    quadros = [f"gato-{cor}-morango-andando-{i}.png" for i in (1, 3, 2, 3)]
     w, h = tamanho(quadros[0])
     x, y = -w / 2, -h + 1
 
@@ -233,7 +233,7 @@ def gato_sentado(cor, cx, base, espelho=False, pose="sentado"):
 
 
 def gato_dormindo(cor, cx, base):
-    nome = f"gato-{cor}-dormindo.png"
+    nome = f"gato-{cor}-morango-dormindo.png"
     w, h = tamanho(nome)
     zs = []
     for i, (dx, tam) in enumerate([(0, 10), (8, 13), (18, 16)]):

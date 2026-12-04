@@ -1,5 +1,5 @@
 """
-Gera assets/banner.png: uma cena em pixel art com gatinhos programando.
+Gera assets/banner.png: gatinhos de morango programando numa florestinha.
 
     python scripts/gerar_banner.py      (precisa do Pillow)
 """
@@ -10,6 +10,8 @@ import gerar_gatinhos as gg
 
 gg.ESCALA = 1  # desenha na resolucao original e amplia so no final
 W, H, ESCALA_FINAL = 200, 64, 6
+CONTORNO = "#2a1d1d"
+CHAO = 47
 
 LAPTOP_COSTAS = """
 .LLLLLLLLLLLL.
@@ -22,81 +24,147 @@ LAPTOP_COSTAS = """
 DDDDDDDDDDDDDD
 """
 
+MORANGUINHO = """
+.GgG.
+RRRRR
+RYRYR
+RRRRR
+.RYR.
+..R..
+"""
+
+COGUMELO = """
+.RRRR.
+RWRRWR
+RRRRRR
+..WW..
+..WW..
+"""
+
+FLOR = """
+.Y.
+YCY
+.Y.
+.G.
+"""
+
+FLOR_ROSA = """
+.P.
+PCP
+.P.
+.G.
+"""
+
 
 def colar(base, spr, x_centro, y_base):
     base.alpha_composite(spr, (int(x_centro - spr.width / 2), int(y_base - spr.height)))
 
 
+def arvore_redonda(d, cx, base, r, cores, contorno=True):
+    tronco_h = max(4, r // 2)
+    d.rectangle([cx - 1, base - tronco_h - r, cx + 1, base], fill=cores["T"],
+                outline=CONTORNO if contorno else None)
+    d.ellipse([cx - r, base - tronco_h - 2 * r, cx + r, base - tronco_h], fill=cores["G"],
+              outline=CONTORNO if contorno else None)
+    # brilho e sombrinhas
+    d.ellipse([cx - r + 2, base - tronco_h - 2 * r + 2, cx - r // 3, base - tronco_h - r - 1], fill=cores["h"])
+    for dx, dy in ((r // 3, -r), (-r // 4, -r // 2), (r // 2, -r // 2 - 2)):
+        d.point((cx + dx, base - tronco_h - r + dy + r // 2), fill=cores["g"])
+
+
+def pinheiro(d, cx, base, alt, cores, contorno=True):
+    larg = alt // 2
+    d.rectangle([cx - 1, base - 3, cx + 1, base], fill=cores["T"], outline=CONTORNO if contorno else None)
+    topo = base - alt
+    andares = 3
+    for k in range(andares):
+        y0 = topo + k * (alt - 3) // (andares + 1)
+        y1 = y0 + (alt - 3) // 2
+        meia = larg * (k + 2) // (andares + 2)
+        d.polygon([(cx, y0), (cx - meia, y1), (cx + meia, y1)], fill=cores["G"],
+                  outline=CONTORNO if contorno else None)
+        d.line([cx - 1, y0 + 2, cx - meia // 2, y1 - 1], fill=cores["h"])
+
+
 def main():
-    random.seed(3)
-    img = Image.new("RGBA", (W, H), "#fbe3c9")
+    rnd = random.Random(5)
+    img = Image.new("RGBA", (W, H))
     d = ImageDraw.Draw(img)
 
-    # parede listrada e chao de madeira
-    for x in range(0, W, 8):
-        d.rectangle([x, 0, x + 3, 50], fill="#f6d3b0")
-    d.rectangle([0, 50, W, H], fill="#e3b081")
-    for y in (54, 59):
-        d.line([0, y, W, y], fill="#d39d6c")
-    for x in range(10, W, 23):
-        d.line([x, 50, x, 54], fill="#d39d6c")
-        d.line([x + 11, 54, x + 11, 59], fill="#d39d6c")
-    d.line([0, 50, W, 50], fill="#b98258")
+    # ceu em faixas, do azulzinho ao creme
+    faixas = ["#d6eeff", "#dff1ff", "#e8f4fb", "#f1f5f1", "#f8f4ea"]
+    for i, cor in enumerate(faixas):
+        d.rectangle([0, i * 8, W, i * 8 + 8], fill=cor)
+    d.rectangle([0, 40, W, H], fill=faixas[-1])
 
-    # estante com livros
-    d.rectangle([5, 7, 39, 50], fill="#8a5a3c")
-    d.rectangle([7, 9, 37, 49], fill="#6b4329")
-    cores_livro = ["#cdb4db", "#a0c4ff", "#ffc8dd", "#caffbf", "#ffd6a5", "#9d4edd", "#4a7ab8", "#e07a5f"]
-    for topo in (9, 23, 37):
-        x = 8
-        while x < 36:
-            larg = random.choice([2, 3, 3, 4])
-            alt = random.randint(8, 11)
-            if x + larg > 36:
-                break
-            d.rectangle([x, topo + 12 - alt, x + larg - 1, topo + 11], fill=random.choice(cores_livro))
-            x += larg + random.choice([0, 0, 1])
-        d.rectangle([7, topo + 12, 37, topo + 13], fill="#8a5a3c")
+    # sol e nuvens
+    d.ellipse([168, 5, 180, 17], fill="#ffe08a", outline="#f2c94c")
+    for x, y, w in ((22, 9, 18), (96, 6, 22), (140, 15, 14)):
+        d.ellipse([x, y, x + w, y + 6], fill="#ffffff", outline="#cfe3f3")
+        d.ellipse([x + w // 4, y - 3, x + w // 4 + w // 2, y + 4], fill="#ffffff", outline="#cfe3f3")
+        d.rectangle([x + 2, y + 2, x + w - 2, y + 5], fill="#ffffff")
 
-    # janela com ceu noturno
-    d.rectangle([148, 5, 188, 32], fill="#fffaf0")
-    d.rectangle([150, 7, 186, 30], fill="#2b2d5c")
-    for _ in range(14):
-        d.point((random.randint(151, 185), random.randint(8, 29)), fill="#fff4b8")
-    d.ellipse([174, 10, 181, 17], fill="#fff4b8")
-    d.ellipse([176, 9, 183, 16], fill="#2b2d5c")
-    d.line([168, 7, 168, 30], fill="#fffaf0")
-    d.line([150, 18, 186, 18], fill="#fffaf0")
-    d.rectangle([146, 32, 190, 33], fill="#e9d5bd")
+    # colinas
+    d.ellipse([-30, 30, 90, 70], fill="#cfe8c4")
+    d.ellipse([60, 34, 170, 70], fill="#c3e2b6")
+    d.ellipse([140, 28, 250, 70], fill="#cfe8c4")
 
-    # tapete
-    d.ellipse([52, 52, 132, 62], fill="#cdb4db")
-    d.ellipse([58, 54, 126, 60], fill="#bfa0d1")
+    # arvores do fundo, mais claras e sem contorno
+    fundo = dict(G="#9fd294", h="#bfe5b3", g="#86c07c", T="#b08a6a")
+    for x in range(4, W, 15):
+        x += rnd.randint(-3, 3)
+        if rnd.random() < 0.5:
+            arvore_redonda(d, x, CHAO, rnd.randint(5, 7), fundo, contorno=False)
+        else:
+            pinheiro(d, x, CHAO, rnd.randint(14, 18), fundo, contorno=False)
 
-    # almofada
-    d.rounded_rectangle([140, 47, 180, 57], radius=4, fill="#ffc8dd", outline="#d48aa7")
+    # gramado
+    d.rectangle([0, CHAO, W, H], fill="#a9d98f")
+    d.line([0, CHAO, W, CHAO], fill="#8cc777")
+    d.line([0, CHAO + 1, W, CHAO + 1], fill="#8cc777")
+    for x in range(2, W, 7):
+        y = CHAO + rnd.choice([4, 9, 13])
+        d.point((x + rnd.randint(0, 3), y), fill="#6fb35e")
+        d.point((x + rnd.randint(0, 3) + 2, y - 1), fill="#6fb35e")
 
-    # pilha de livros com novelo
-    for i, cor in enumerate(["#4a7ab8", "#e07a5f", "#caffbf"]):
-        d.rectangle([42 + i % 2, 51 - i * 4, 56 + i % 2, 54 - i * 4], fill=cor, outline="#5a3a28")
+    # arvores da frente
+    frente = dict(G="#5fae63", h="#86c97f", g="#4a9450", T="#8a5a3c")
+    arvore_redonda(d, 16, CHAO + 3, 13, frente)
+    pinheiro(d, 40, CHAO + 2, 30, frente)
+    pinheiro(d, 160, CHAO + 2, 26, frente)
+    arvore_redonda(d, 186, CHAO + 4, 14, frente)
 
-    novelo = gg.desenhar(gg.NOVELO, gg.EXTRAS, contorno=True, cor_contorno="#3c1a5b")
-    colar(img, novelo, 49, 44)
-    rosa = gg.desenhar(gg.NOVELO, {"Y": "#ff8fab", "y": "#e05780"}, contorno=True, cor_contorno="#6b2238")
-    azul = gg.desenhar(gg.NOVELO, {"Y": "#7ec4ff", "y": "#3d8bd9"}, contorno=True, cor_contorno="#1d3d63")
-    colar(img, rosa, 135, 62)
-    colar(img, azul, 194, 62)
-    d.line([135, 59, 128, 61, 118, 60], fill="#e05780")
+    # toalha de piquenique xadrez
+    toalha = Image.new("RGBA", (70, 10))
+    td = ImageDraw.Draw(toalha)
+    for yy in range(10):
+        for xx in range(70):
+            claro = (xx // 3 + yy // 2) % 2
+            td.point((xx, yy), fill="#f6f1ea" if claro else "#e84a4a")
+    mascara = Image.new("L", (70, 10), 0)
+    ImageDraw.Draw(mascara).polygon([(6, 0), (64, 0), (69, 9), (0, 9)], fill=255)
+    tela_toalha = Image.new("RGBA", (70, 10))
+    tela_toalha.paste(toalha, (0, 0), mascara)
+    img.alpha_composite(tela_toalha, (60, 51))
+    d.line([66, 51, 124, 51], fill="#c73b3b")
 
-    # gatinhos programando
-    laptop = gg.desenhar(LAPTOP_COSTAS, {"L": "#c9ccd6", "P": "#f7a8b8", "D": "#8b8fa0"}, contorno=True, cor_contorno="#2a1d1d")
-    p = gg.PALETAS
-    poses = gg.POSES
-    colar(img, gg.desenhar(poses["morango"], p["branco"]), 77, 58)
-    colar(img, laptop, 74, 61)
-    colar(img, gg.desenhar(poses["sentado"], p["laranja"]), 107, 57)
-    colar(img, laptop, 104, 61)
-    colar(img, gg.desenhar(poses["dormindo"], p["cinza"]), 160, 51)
+    # enfeites no chao
+    cores = {"G": "#4f9a5a", "g": "#2f6e40", "R": "#e84a4a", "Y": "#ffd75e", "W": "#fff6ec",
+             "P": "#f6a5a0", "C": "#f28c3c"}
+    for x, y, arte, contorno in [(30, 62, COGUMELO, True), (140, 60, COGUMELO, True), (52, 59, MORANGUINHO, True),
+                                 (134, 63, MORANGUINHO, True), (8, 62, FLOR, False), (100, 63, FLOR_ROSA, False),
+                                 (172, 62, FLOR, False), (196, 60, FLOR_ROSA, False), (126, 56, FLOR, False)]:
+        colar(img, gg.desenhar(arte, cores, contorno=contorno, cor_contorno=CONTORNO), x, y)
+
+    # gatinhos de morango programando e um dormindo
+    laptop = gg.desenhar(LAPTOP_COSTAS, {"L": "#c9ccd6", "P": "#f7a8b8", "D": "#8b8fa0"},
+                         contorno=True, cor_contorno=CONTORNO)
+    p, poses = gg.PALETAS, gg.POSES
+    colar(img, gg.desenhar(poses["morango"], p["branco"]), 80, 58)
+    colar(img, laptop, 78, 62)
+    colar(img, gg.desenhar(poses["morango"], p["laranja"], espelhar=True), 108, 58)
+    colar(img, laptop, 106, 62)
+    colar(img, gg.desenhar(poses["morango-dormindo"], p["cinza"]), 176, 61)
 
     final = img.resize((W * ESCALA_FINAL, H * ESCALA_FINAL), Image.NEAREST)
     final.save(gg.ASSETS / "banner.png")

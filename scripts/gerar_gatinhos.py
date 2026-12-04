@@ -131,6 +131,51 @@ KKKKKKKKKTTTTTTTTTTTTTTK..
 ........KKKKKKKKKKKKKKK...
 """
 
+# ---------------------------------------------------------------- andando e dormindo com roupa de morango
+CABECA_MORANGO = """
+......KKK.......................
+....KKGGGKK..................KKK
+.KK.KGgKgGK.KK..............KWWWK
+KPWKKKKKKKKKWPK............KWWWK.
+KPWRRRYRRRRRWPK...........KWWTK..
+KRRRRRRRRRYRRRK..........KWWTK...
+KRYRKKKKKKKRRRRK........KWWTK....
+KRRKWWWWWWWKRRRKKKKKKKKKKWWK.....
+KRKWWEWWWEWWKRRRRYRRRRRYRRRK.....
+KRKWWEWWWEWWKRYRRRRRRYRRRRRRK....
+KRKWPWWWWWPWKRRRRRYRRRRRRRYRK....
+KRKWWWWPWWWWKRRYRRRRRRRYRRRRK....
+KRRKWWWWWWWKRRRRRRRYRRRRRRRDK....
+.KRRKKKKKKKRRRRYRRRRRRRRYRDDK....
+"""
+
+DORMINDO_MORANGO = """
+.....KKK......................
+...KKGGGKK....................
+KK.KGgKgGK.KK.................
+KPWKKKKKKKKWPK....KKKKKKKK....
+KRRRRYRRRRRRRK..KKRRRRYRRRKK..
+KRRKKKKKKKKRRRKKRRYRRRRRRRRRK.
+KRKWWWWWWWWKRRRRRRRRRRRYRRRRK.
+KRKWWWWWWWWKRRYRRRRYRRRRRRRRDK
+KRKWKKWWKKWKRRRRRRRRRRYRRRRDDK
+KRKPWWWWWWPKRRRRYRRRRRRRRRDDDK
+KRRKWWKKWWKRRRRRRRRRRYRRRDDDDK
+KWWWKKKKKKWWWRRRRRRRRRRRDDDWWK
+KKKKK..KKKKKKKKKKKKKKKKKKKKKKK
+"""
+
+
+def pernas_morango(pernas):
+    """Reaproveita as patas do gato andando: em cima vira roupa, embaixo fica a patinha."""
+    linhas = pernas.strip("\n").split("\n")[1:]
+    saida = []
+    for i, l in enumerate(linhas):
+        l = l.ljust(32, ".")
+        saida.append(l.replace("W", "R").replace("T", "D") if i <= 1 else l.replace("T", "W"))
+    return "\n".join(saida)
+
+
 NOVELO = """
 ..YYYY..
 .YyYYyY.
@@ -184,9 +229,14 @@ POSES = {
     "morango": MORANGO,
     "morango-piscando": piscando(MORANGO),
     "dormindo": piscando(DORMINDO),
+    "morango-andando-1": CABECA_MORANGO.strip("\n") + "\n" + pernas_morango(PERNAS_1),
+    "morango-andando-2": CABECA_MORANGO.strip("\n") + "\n" + pernas_morango(PERNAS_2),
+    "morango-andando-3": CABECA_MORANGO.strip("\n") + "\n" + pernas_morango(PERNAS_3),
+    "morango-dormindo": DORMINDO_MORANGO,
 }
 # o gato andando foi desenhado virado para a esquerda; salvamos virado para a direita
-VIRAR = {"andando-1", "andando-2", "andando-3"}
+VIRAR = {"andando-1", "andando-2", "andando-3",
+         "morango-andando-1", "morango-andando-2", "morango-andando-3"}
 
 
 # ---------------------------------------------------------------- imagens
@@ -240,7 +290,7 @@ def main():
 
     # GIFs animados para o README
     c = PALETAS["branco"]
-    ciclo = ["andando-1", "andando-3", "andando-2", "andando-3"]
+    ciclo = ["morango-andando-1", "morango-andando-3", "morango-andando-2", "morango-andando-3"]
     salvar_gif([desenhar(POSES[p], c, espelhar=True) for p in ciclo], ASSETS / "gato-andando.gif", 150)
     salvar_gif([desenhar(POSES["morango"], c), desenhar(POSES["morango-piscando"], c)],
                ASSETS / "gato-piscando.gif", [2400, 180])
